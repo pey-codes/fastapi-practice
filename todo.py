@@ -1,3 +1,8 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from fastapi import FastAPI, Query, HTTPException
 from pydantic import BaseModel
 
@@ -56,3 +61,7 @@ def get_finished():
         # 3. if the todo's "done" is True, add it to results
         # 4. return results
         return results
+
+@app.get("/info")
+def info():
+    return {"app": os.getenv("APP_NAME")}
