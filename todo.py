@@ -30,7 +30,7 @@ def info():
 @app.get("/todos")
 def get_todos(limit: int = Query(default=10, ge=1, le=50)):
     with Session(engine) as session:
-        return session.exec(select(TodoItem).limit(limit)).all()
+        return session.exec(select(TodoItem).order_by(TodoItem.id).limit(limit)).all()
 
 
 @app.post("/todos")
@@ -76,4 +76,4 @@ def update_todo(todo_id: int, updated: Todo):
 @app.get("/finished")
 def get_finished():
     with Session(engine) as session:
-        return session.exec(select(TodoItem).where(TodoItem.done == True)).all()
+        return session.exec(select(TodoItem).where(TodoItem.done == True)).order_by(TodoItem.id).all()
